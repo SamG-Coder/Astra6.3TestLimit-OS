@@ -1,0 +1,27 @@
+ASTRA 0.1    /    x86 PC edition
+
+Extract all files into a writable folder. QEMU is required and is supplied
+separately. This image is intended for a virtual machine. Keep it away from
+physical drives.
+
+Windows
+    Run Start-Astra.cmd with QEMU in Program Files\qemu or on PATH.
+
+Other platforms
+    From the extracted folder, run the following command on one line.
+
+    qemu-system-i386 -machine pc -cpu pentium3 -m 16 -vga std -nic none -drive file=astra.img,format=raw,if=ide,index=0 -boot c
+
+First steps
+    Try help or cat welcome.txt at the prompt.
+    Press F1 for the shell, F2 for files, F3 for the monitor and F4 for notes.
+    Save with Ctrl+S. Close the editor with Ctrl+Q.
+    Type paint to draw with the mouse. S saves and Q quits.
+    Type selftest to exercise the kernel. Two deliberate page faults are normal.
+    Type poweroff to close the VM. QEMU releases its mouse grab with Ctrl+Alt.
+
+Your changes are stored inside astra.img. Back up that file while the VM is
+off. Extract a separate copy to start over.
+
+Source and build instructions
+    https://github.com/SamG-Coder/Astra6.3TestLimit-OS
