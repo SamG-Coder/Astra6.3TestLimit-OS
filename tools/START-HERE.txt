@@ -1,11 +1,15 @@
 ASTRA 0.1    /    x86 PC edition
 
-Extract all files into a writable folder. QEMU is required and is supplied
-separately. This image is intended for a virtual machine. Keep it away from
-physical drives.
+Extract all files into a new writable folder. This image is intended for
+a virtual machine. Keep it away from physical drives.
 
 Windows
-    Run Start-Astra.cmd with QEMU in Program Files\qemu or on PATH.
+    Double-click Start-Astra.cmd. It checks for QEMU, installs it through
+    WinGet if missing and then boots Astra. The first install needs internet
+    access. Approve the Windows installation prompt if it appears.
+
+    If WinGet is missing, install or update App Installer in Microsoft Store,
+    then run Start-Astra.cmd again. Later launches use the installed QEMU.
 
 Other platforms
     From the extracted folder, run the following command on one line.

@@ -8,7 +8,17 @@ A small, single-user operating system for a 32-bit x86 PC. Astra boots from a ra
 
 ## Boot the image
 
-Extract the ZIP into a writable folder. QEMU is the only runtime prerequisite. On Windows, run **Start-Astra.cmd** with QEMU installed under Program Files or on PATH. On Linux, macOS or Windows with QEMU on PATH, run this command in the extracted directory.
+### Windows
+
+1. Download [Astra-x86.zip](https://github.com/SamG-Coder/Astra6.3TestLimit-OS/raw/main/dist/Astra-x86.zip), right-click it and select **Extract All**. Use a new writable folder to keep any existing disk.
+2. Double-click **Start-Astra.cmd**. The launcher uses an existing QEMU installation when available. Otherwise it runs WinGet to install QEMU for Windows and then boots Astra. The first installation requires an internet connection and may prompt for administrator approval.
+3. Type `help` inside Astra. Use `poweroff` to quit. Run the same launcher again to reopen your saved disk.
+
+If WinGet is missing, install or update **App Installer** in Microsoft Store and rerun the launcher. With a source checkout, run **Start-Astra.cmd** at the repository root. It unpacks `astra.img` from the bundled ZIP only when the disk is missing. If you have a writable disk from an earlier ZIP, copy only the new launcher beside it.
+
+### Manual launch
+
+With QEMU on PATH, run this command in the extracted folder.
 
 ```sh
 qemu-system-i386 -machine pc -cpu pentium3 -m 16 -vga std -nic none -drive file=astra.img,format=raw,if=ide,index=0 -boot c

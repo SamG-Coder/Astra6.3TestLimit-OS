@@ -116,7 +116,7 @@ bundle:
 	$(MAKE) all MODE=graphics
 	mkdir -p build/bundle dist
 	cp build/graphics/astra.img build/bundle/
-	sed 's/$$/\r/' tools/Start-Astra.cmd > build/bundle/Start-Astra.cmd
+	sed 's/\r*$$/\r/' Start-Astra.cmd > build/bundle/Start-Astra.cmd
 	cp tools/START-HERE.txt build/bundle/
 	cd build/bundle && TZ=UTC touch -t 198001010000 astra.img Start-Astra.cmd START-HERE.txt && \
 	    TZ=UTC zip -q -X -9 ../Astra-x86.zip astra.img Start-Astra.cmd START-HERE.txt
