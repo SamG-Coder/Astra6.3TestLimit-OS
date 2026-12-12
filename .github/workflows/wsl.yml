@@ -1,0 +1,28 @@
+name: WSL boot
+on:
+  push:
+    paths:
+      - Start-Astra-WSL.cmd
+      - start-astra.sh
+      - .github/workflows/wsl.yml
+      - tests/wsl.ps1
+permissions:
+  contents: read
+
+jobs:
+  wsl:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Debian on the disposable Windows runner
+        shell: pwsh
+        run: |
+          wsl.exe --status
+          wsl.exe --set-default-version 1
+          wsl.exe --install --no-launch -d Debian
+          if ($LASTEXITCODE) { throw "Could not install Debian on this runner" }
+          wsl.exe -d Debian -u root --exec /bin/bash -ec 'uname -a; apt-get update; apt-get install -y --no-install-recommends qemu-system-x86'
+      - name: Boot the release ZIP through the Windows launcher
+        shell: powershell
+        run: ./tests/wsl.ps1

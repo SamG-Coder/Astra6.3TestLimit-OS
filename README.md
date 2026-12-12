@@ -8,7 +8,22 @@ A small, single-user operating system for a 32-bit x86 PC. Astra boots from a ra
 
 ## Boot the image
 
-### Windows
+### Windows with WSL
+
+Extract [Astra-x86.zip](https://github.com/SamG-Coder/Astra6.3TestLimit-OS/raw/main/dist/Astra-x86.zip) to a writable folder and double-click **Start-Astra-WSL.cmd**. It runs Linux QEMU inside the default WSL distribution. If you already have a saved disk, copy only `Start-Astra-WSL.cmd` and `start-astra.sh` beside your existing `astra.img`.
+
+Use Ubuntu or Debian with Bash. On first run the launcher uses apt to install missing Linux QEMU packages and may ask for your Linux password. The guest uses software emulation, so no KVM setup is required. With WSLg and a graphical QEMU backend, Astra opens in a window. Otherwise the terminal displays the serial console. Press Ctrl+T to cycle workspaces and type `poweroff` to exit.
+
+From an open WSL terminal, run either command in the extracted folder or the source checkout.
+
+```sh
+bash start-astra.sh
+bash start-astra.sh --headless
+```
+
+If your default WSL distribution is different, open Ubuntu and run the script there, or set `ASTRA_WSL_DISTRO` to an installed distribution name from `wsl -l -v`. If Ubuntu is missing, run `wsl --install -d Ubuntu` in an administrator PowerShell and finish Ubuntu setup first. The WSL and native launchers share the same disk. Run only one at a time.
+
+### Windows with native QEMU
 
 1. Download [Astra-x86.zip](https://github.com/SamG-Coder/Astra6.3TestLimit-OS/raw/main/dist/Astra-x86.zip), right-click it and select **Extract All**. Use a new writable folder to keep any existing disk.
 2. Double-click **Start-Astra.cmd**. The launcher uses an existing QEMU installation when available. Otherwise it runs WinGet to install QEMU for Windows and then boots Astra. The first installation requires an internet connection and may prompt for administrator approval.
@@ -83,7 +98,7 @@ make bundle
 - `make` builds a clean master disk at `build/graphics/astra.img` and retains the symbol-bearing `kernel.elf`.
 - `make run` copies that disk to `astra-graphics.img` on first use and reuses the writable copy. To try a new build without losing the old session, use `make run DISK=fresh.img` with an unused filename.
 - `make headless` connects to the shell through standard input and output. `MODE=text` skips VBE mode setup and uses a separate volume.
-- `make clean` removes only the build tree. `make bundle` packages the master disk, launcher and quick start in `dist/Astra-x86.zip`.
+- `make clean` removes only the build tree. `make bundle` packages the master disk, native Windows and WSL launchers, Linux script and quick start in `dist/Astra-x86.zip`.
 
 ## Testing
 

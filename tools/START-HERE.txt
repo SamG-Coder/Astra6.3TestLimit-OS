@@ -3,7 +3,17 @@ ASTRA 0.1    /    x86 PC edition
 Extract all files into a new writable folder. This image is intended for
 a virtual machine. Keep it away from physical drives.
 
-Windows
+Windows with WSL
+    Double-click Start-Astra-WSL.cmd. Use Ubuntu or Debian as your default WSL
+    distribution. The launcher installs Linux QEMU through apt if needed.
+    The first install needs internet access and may request your Linux password.
+    WSLg opens a graphical window. Without a display Astra runs in the terminal.
+
+    From an open WSL shell in this folder, run bash start-astra.sh
+    To force terminal mode, run bash start-astra.sh --headless
+    Type poweroff before closing or switching launchers. All use astra.img.
+
+Windows with native QEMU
     Double-click Start-Astra.cmd. It checks for QEMU, installs it through
     WinGet if missing and then boots Astra. The first install needs internet
     access. Approve the Windows installation prompt if it appears.
