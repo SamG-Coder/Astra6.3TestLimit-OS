@@ -1,0 +1,21 @@
+name: Windows launcher
+on:
+  push:
+    paths:
+      - Start-Astra.cmd
+      - dist/Astra-x86.zip
+      - tests/launcher.ps1
+      - tests/launcher-stub.c
+      - .github/workflows/windows-launcher.yml
+permissions:
+  contents: read
+
+jobs:
+  launch:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exercise the bundled launcher using local test programs
+        shell: powershell
+        run: ./tests/launcher.ps1

@@ -8,8 +8,14 @@ Windows
     WinGet if missing and then boots Astra. The first install needs internet
     access. Approve the Windows installation prompt if it appears.
 
-    If WinGet is missing, install or update App Installer in Microsoft Store,
-    then run Start-Astra.cmd again. Later launches use the installed QEMU.
+    If WinGet says QEMU is already installed, use the file picker if it opens.
+    Select qemu-system-x86_64.exe or qemu-system-i386.exe. Check both the
+    QEMU folder and its bin subfolder. You can also drag the executable onto
+    Start-Astra.cmd. Your selection is remembered for the next launch.
+
+    To switch installations, run Start-Astra.cmd --browse. If WinGet is
+    missing, install or update App Installer in Microsoft Store and retry.
+    To keep an older Astra disk, copy only Start-Astra.cmd beside astra.img.
 
 Other platforms
     From the extracted folder, run the following command on one line.

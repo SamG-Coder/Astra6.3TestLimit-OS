@@ -16,6 +16,10 @@ A small, single-user operating system for a 32-bit x86 PC. Astra boots from a ra
 
 If WinGet is missing, install or update **App Installer** in Microsoft Store and rerun the launcher. With a source checkout, run **Start-Astra.cmd** at the repository root. It unpacks `astra.img` from the bundled ZIP only when the disk is missing. If you have a writable disk from an earlier ZIP, copy only the new launcher beside it.
 
+**Already installed or no upgrade available?** WinGet code `0x8A15002B` means there is no applicable upgrade. The launcher checks standard QEMU folders and their `bin` subfolders, PATH, WinGet packages and the Windows registry. If detection still misses the executable, the file picker lets you select **qemu-system-x86_64.exe** or **qemu-system-i386.exe**. The launcher remembers your selection in `%LOCALAPPDATA%\AstraOS\qemu.path`.
+
+You can also drag the executable or its containing folder onto **Start-Astra.cmd**. Run `Start-Astra.cmd --browse` to choose a different copy or set `ASTRA_QEMU` to an explicit path. If Windows lists QEMU but the system executables are actually missing, repair the installation before trying again.
+
 ### Manual launch
 
 With QEMU on PATH, run this command in the extracted folder.
@@ -93,6 +97,7 @@ make bundle
 | `make test-guest RAM=4` | Low-memory graphics boot and the same application suite |
 | `make test-input` | Boot without a UART, use emulated PS/2 keys to edit Notes and verify the disk write |
 | `make test-lan` | Two virtual PCs exchanging UDP datagrams over an isolated Ethernet link |
+| `tests\launcher.ps1` on Windows with Clang | Run the ZIP launcher in a directory with spaces using local stand-ins for QEMU and WinGet, including the already-current return code |
 
 The supplied configuration uses 16 MiB. The graphics suite also passed with 4 MiB in QEMU. Available memory still limits how many applications and large documents can be open together. `bench` measures CRC32 throughput on the current VM using the guest timer. CPU ticks are approximate because kernel calls run with interrupts masked.
 
